@@ -41,7 +41,7 @@ Internally the resolved **IANA zone** is stored, which keeps daylight saving aut
 
 Sets an AFK bypass and records your current block position. While AFK, curfew won't ban you. The moment you move to a **different block**, the bypass ends automatically. Small camera/head movement doesn't count — it's tracked by block coordinates.
 
-## How enforcement works
+## How it works
 
 - A watcher runs about once per second and checks every online player against their own curfew window in their own timezone.
 - Approaching curfew, it fires the three reminders once each (15m / 5m / 10s).
@@ -71,5 +71,3 @@ Requires Endstone (Python 3.10+). Uses only the standard library plus `tzdata` (
 
 - **Curfew is per-player.** Each `/curfew` sets it for whoever runs the command — no global curfew — so different players can each have their own bedtime.
 - **`/afk` drops the instant you change block**, so you can't set AFK and keep playing.
-- The reminder resolution is ~1 second, so the "10 seconds" reminder lands within a second of the mark.
-- The kick/ban screen message is plain text (no colour codes); in-chat messages use colour.
