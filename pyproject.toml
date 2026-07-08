@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endstone-curfew"
+version = "1.0.0"
+description = "Per-player real-world recurring curfew with reminders, AFK bypass, and temp-bans for Endstone."
+requires-python = ">=3.10"
+# tzdata provides the IANA timezone database on platforms (notably Windows)
+# where zoneinfo has no system tz source.
+dependencies = ["endstone", "tzdata"]
+
+[project.entry-points."endstone"]
+curfew = "endstone_curfew:CurfewPlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/endstone_curfew"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/endstone_curfew/config.toml" = "endstone_curfew/config.toml"
